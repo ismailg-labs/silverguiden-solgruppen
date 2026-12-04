@@ -5,10 +5,10 @@
     <label for="amount">Number of coins</label>
     <input id="amount" name="amount" type="number" min="0" required>
 
-    <label for="denomination">Coin denomination</label>
-    <select id="denomination" name="denomination">
-        {% for denomination in denominations %}
-            <option value="{{ denomination }}">{{denomination}}</option>
+    <label for="from_coin">Coin</label>
+    <select id="from_coin" name="from_coin">
+        {% for coin in coins %}
+            <option value="{{ coin }}">{{coin}}</option>
         {% endfor %}
 
 
@@ -17,3 +17,9 @@
 
     <button type="submit">Convert</button>
 </form>
+
+{% if result %}
+    <h2>results</h2>
+    <ul>
+        {% for coin, amount in results %}
+    </ul>
