@@ -1,0 +1,19 @@
+<h1>Silverguide</h1>
+
+
+<form method="post">
+    <label for="amount">Number of coins</label>
+    <input id="amount" name="amount" type="number" min="0" required>
+
+    <label for="denomination">Coin denomination</label>
+    <select id="denomination" name="denomination">
+        {% for denomination in denominations %}
+            <option value="{{ denomination }}">{{denomination}}</option>
+        {% endfor %}
+
+
+
+    </select>
+
+    <button type="submit">Convert</button>
+</form>
