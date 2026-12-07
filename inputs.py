@@ -27,7 +27,7 @@ def coin_input(form_data):
             results=[]
             for target_coin in coins:
                 value= convert(amount, from_coin, target_coin)
-                value= int(value) if value.is_integer() else round(value,2)
+                value = int(value) if value.is_integer() else value
                 results.append((target_coin,value))
 
 
@@ -35,7 +35,7 @@ def coin_input(form_data):
             input_denomination= from_coin
 
     except ValueError:
-        error= "Invalid input, amount can not be under 0"
+        error = "Invalid input, amount must be a number"
 
     return results,error,input_amount,input_denomination
 

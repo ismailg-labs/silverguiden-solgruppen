@@ -7,7 +7,8 @@ coins = {
     "Öre": 24,
     "Ferding": 48,
     "Mark": 192,
-    "Daler": 768
+    "Daler": 768,
+    "Skilling": 16
 }
 
 print(coins)
