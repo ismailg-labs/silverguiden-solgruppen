@@ -12,6 +12,9 @@ def coin_input(form_data):
     raw_amount= form_data.get("amount", "").strip().replace(",",".")  #Get text from "amount"
     from_coin= form_data.get("from_coin") #Get drop-down menu the user choosed
 
+    raw_amount_2 = form_data.get("amount_2", "").strip().replace(",",".")
+    from_coin_2 = form_data.get("from_coin_2")
+
     if from_coin not in coins:
         error= "Invalid input, please choose a valid coin"
         return results, error, input_amount, input_denomination
@@ -24,9 +27,19 @@ def coin_input(form_data):
         elif amount < 0:
             error= "Invalid input, amount can not be under 0"
         else:
+            total_penningar = convert(amount, from_coin, "Penning")
+
+            if raw_amount_2:
+                amount_2 = float(raw_amount_2)
+                if not math.isfinite(amount_2) or amount_2 < 0:
+                    raise ValueError("Invalid second amount")
+
+                second_penningar = convert(amount_2, from_coin_2, "Penning")
+                total_penningar += second_penningar
+            
             results=[]
             for target_coin in coins:
-                value= convert(amount, from_coin, target_coin)
+                value= convert(total_penningar, "Penning", target_coin)
                 value = int(value) if value.is_integer() else value
                 results.append((target_coin,value))
 

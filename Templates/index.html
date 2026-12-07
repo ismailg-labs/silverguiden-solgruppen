@@ -15,11 +15,11 @@
 
     </select>
 
-    <label for="amount">Number of coins</label>
-    <input id="amount" name="amount" type="number" min="0" required>
+    <label for="amount_2">Number of coins</label>
+    <input id="amount_2" name="amount_2" type="number" min="0" required>
 
-    <label for="from_coin2">Second coin</label>
-    <select id="from_coin2" name="from_coin">
+    <label for="from_coin_2">Second coin</label>
+    <select id="from_coin_2" name="from_coin_2">
         {% for coin in coins %}
             <option value="{{ coin }}">{{ coin }}</option>
         {% endfor %}
