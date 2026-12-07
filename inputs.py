@@ -46,6 +46,10 @@ def coin_input(form_data):
 
                 second_penningar = convert(amount_2, from_coin_2, "Penning")
                 total_penningar += second_penningar
+
+            if not math.isfinite(total_penningar):
+                error = "Invalid input, amount is too large"
+                return results, error, input_amount, input_denomination
             
             results=[]
             for target_coin in coins:
