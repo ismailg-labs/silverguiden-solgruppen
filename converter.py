@@ -1,6 +1,9 @@
 # Coin values for the Swedish coin system of 1525.
 
 coins = {
+    # Coin values for the Swedish coin system - Year: 1525
+    # All coin values are measured in Penningar.
+    # Penning is the smallest coin and is used for conversions.
     "Penning": 1,
     "Fyrk": 6,
     "Örtug": 8,
@@ -8,12 +11,17 @@ coins = {
     "Ferding": 48,
     "Mark": 192,
     "Daler": 768,
+<<<<<<< HEAD
     "Skilling": 16
+=======
+    # Coin value for the Swedish coin system - Year: 1790
+    # 1 Skilling = 16 Penningar
+    "Skilling": 16,
+>>>>>>> feature/myntomvandling
 }
 
-print(coins)
-
 # Converts between different Swedish coins using penningar as the common unit.
+
 
 def convert(amount, from_coin, to_coin):
     # Check that both coins exist
@@ -23,10 +31,54 @@ def convert(amount, from_coin, to_coin):
     if to_coin not in coins:
         raise ValueError("Invalid target coin")
 
+    # Check the amount is a valid positive number
+    try:
+        amount = float(amount)
+
+    except (ValueError, TypeError):
+        raise ValueError("Please enter a valid number")
+
+    if amount < 0:
+        raise ValueError("Amount cannot be negative")
+
     # Convert the amount into penningar
     penningar = amount * coins[from_coin]
 
     # Convert penningar into the target coin
-    result = penningar / coins[to_coin]
+    converter_result = penningar / coins[to_coin]
 
-    return result
+    return converter_result
+
+
+# Sprint 2: Calculate combinations of coins
+def calculate_coin_total(coin_amounts):
+
+    total_penningar = 0
+
+    # Calculate the total value in penningar
+    for coin, amount in coin_amounts.items():
+        if coin not in coins:
+            raise ValueError(f"Invalid coin: {coin}")
+
+        try:
+            amount = float(amount)
+
+        except (ValueError, TypeError):
+            raise ValueError("Please enter a valid number")
+
+        if amount < 0:
+            raise ValueError("Amount cannot be negative")
+
+        # Add the value of each coin to the total.
+        total_penningar += amount * coins[coin]
+
+    # Show the total in different coins
+    total_converter_result = {
+        "Penningar": total_penningar,
+        "Daler": total_penningar / coins["Daler"],
+        "Mark": total_penningar / coins["Mark"],
+        "Öre": total_penningar / coins["Öre"],
+        "Skilling": total_penningar / coins["Skilling"],
+    }
+
+    return total_converter_result
