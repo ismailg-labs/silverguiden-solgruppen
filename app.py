@@ -1,6 +1,7 @@
 from flask import Flask, request, render_template
 
 from converter import coins, convert
+from inputs import coin_input
 
 # Run "python app.py" in your terminal to start the application.
 
@@ -10,20 +11,20 @@ app = Flask(__name__, template_folder="Templates")
 # Handle the homepage and coin conversion
 @app.route("/", methods=["GET", "POST"])
 def index_page():
-    results = []
+    results = error = input_amount = input_denomination= None
 
     if request.method == "POST":
-        # Get the user input
-        amount = int(request.form["amount"])
-        from_coin = request.form["from_coin"]
+        results, error, input_amount,input_denomination,= coin_input(request.form)
 
-        # Convert the selected coin into all coin types
-        for coin in coins:
-            result = convert(amount, from_coin, coin)
-            results.append((coin, result))
+    return render_template(
+        "index.html",
+        coins=coins
+        results= results,
+        error=error,
+        input_amount= input_amount,
+        input_denomination=input_denomination,
+    )
 
-    # Return the coins and convertion results
-    return render_template("index.html", coins=coins, results=results)
 
 
 # Starts the Flask server.
