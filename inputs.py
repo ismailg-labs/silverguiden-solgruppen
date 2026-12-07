@@ -31,8 +31,18 @@ def coin_input(form_data):
 
             if raw_amount_2:
                 amount_2 = float(raw_amount_2)
-                if not math.isfinite(amount_2) or amount_2 < 0:
-                    raise ValueError("Invalid second amount")
+
+                if from_coin_2 not in coins:
+                    error = "Invalid input, please choose a valid coin"
+                    return results, error, input_amount, input_denomination
+
+                if not math.isfinite(amount_2):
+                    error = "Invalid input, amount must be a number"
+                    return results, error, input_amount, input_denomination
+
+                if amount_2 < 0:
+                    error = "Invalid input, amount can not be under 0"
+                    return results, error, input_amount, input_denomination
 
                 second_penningar = convert(amount_2, from_coin_2, "Penning")
                 total_penningar += second_penningar
@@ -51,39 +61,3 @@ def coin_input(form_data):
         error = "Invalid input, amount must be a number"
 
     return results,error,input_amount,input_denomination
-
-def show_panel(value, text):
-    text= (text or ""). strip()
-
-    if text== "":
-        return 0; None
-
-    try:
-        amount = int(text)
-    except ValueError:
-        return 0, f"{value}:"
-
-    if amount <0:
-        return 0, f"{value}: Value can not be nagative"
-
-    return amount, None
-
-def read_inputs(formular):
-    values= []
-    error=[]
-
-#Read formular
-# Return values and error
-    for value in total_values:
-        amount, error_message= read( value, formular.get(value))
-        if error_message:
-            error.append(error_message)
-
-        elif amount > 0 :
-            values.append((amount, value))
-
-# if empty
-    if not error and not values:
-        error.append("Select at least one coin")
-
-        return values, error
