@@ -39,3 +39,38 @@ def coin_input(form_data):
 
     return results,error,input_amount,input_denomination
 
+def show_panel(value, text):
+    text= (text or ""). strip()
+
+    if text== "":
+        return 0; None
+
+    try:
+        amount = int(text)
+    except ValueError:
+        return 0, f"{value}:"
+
+    if amount <0:
+        return 0, f"{value}: Value can not be nagative"
+
+    return amount, None
+
+def read_inputs(formular):
+    values= []
+    error=[]
+
+#Read formular
+# Return values and error
+    for value in total_values:
+        amount, error_message= read( value, formular.get(value))
+        if error_message:
+            error.append(error_message)
+
+        elif amount > 0 :
+            values.append((amount, value))
+
+# if empty
+    if not error and not values:
+        error.append("Select at least one coin")
+
+        return values, error
