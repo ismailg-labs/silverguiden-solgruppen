@@ -18,8 +18,8 @@ def index_page():
 
     return render_template(
         "index.html",
-        coins=coins
-        results= results,
+        coins=coins,
+        results = results,
         error=error,
         input_amount= input_amount,
         input_denomination=input_denomination,
