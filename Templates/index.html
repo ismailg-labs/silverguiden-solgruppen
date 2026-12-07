@@ -28,6 +28,10 @@
     <button type="submit">Convert</button>
 </form>
 
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
 {% if results %}
     <h2>results</h2>
     <ul>
