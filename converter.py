@@ -11,10 +11,11 @@ coins = {
     "Ferding": 48,
     "Mark": 192,
     "Daler": 768,
+
     # Coin value for the Swedish coin system - Year: 1790
     # 1 Skilling = 16 Penningar
-    "Skilling": 16,
-}
+    "Skilling": 16
+ }
 
 # Silver content in grams per Daler
 SILVER_PER_DALER = 24.83

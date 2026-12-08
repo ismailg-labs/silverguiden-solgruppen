@@ -11,18 +11,32 @@
             <option value="{{ coin }}">{{coin}}</option>
         {% endfor %}
 
+    
 
+    </select>
 
+    <label for="amount_2">Number of coins</label>
+    <input id="amount_2" name="amount_2" type="number" min="0">
+
+    <label for="from_coin_2">Second coin</label>
+    <select id="from_coin_2" name="from_coin_2">
+        {% for coin in coins %}
+            <option value="{{ coin }}">{{ coin }}</option>
+        {% endfor %}
     </select>
 
     <button type="submit">Convert</button>
 </form>
 
-{% if result %}
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+{% if results %}
     <h2>results</h2>
     <ul>
         {% for coin, amount in results %}
             <li>{{ coin }}: {{ amount }}</li>
-            {% endfor %}
+        {% endfor %}
     </ul>
 {% endif %}

@@ -46,3 +46,21 @@ def test_24_skilling():
     assert total_converter_result["Mark"] == 2
     assert total_converter_result["Öre"] == 16
     assert total_converter_result["Skilling"] == 24
+
+# Test 8: Convert 48 skilling to daler
+def test_skilling_to_daler():
+    assert convert(48, "Skilling", "Daler") == 1.0
+
+
+# Test 9: Convert 1 daler to skilling
+def test_daler_to_skilling():
+    assert convert(1, "Daler", "Skilling") == 48.0
+
+# Test 10: Calculate mixed coins from 1525 and 1790
+def test_mixed_coins():
+    result = calculate_coin_total({"Daler": 1, "Skilling": 24})
+    assert result["Penningar"] == 1152
+    assert result["Daler"] == 1.5
+    assert result["Mark"] == 6
+    assert result["Öre"] == 48
+    assert result["Skilling"] == 72

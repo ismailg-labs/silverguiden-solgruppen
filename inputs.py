@@ -1,5 +1,7 @@
-from converter import coins,convert
 import math
+
+from converter import coins, convert
+
 
 def coin_input(form_data):
     results= None   #List with results
@@ -9,6 +11,9 @@ def coin_input(form_data):
 
     raw_amount= form_data.get("amount", "").strip().replace(",",".")  #Get text from "amount"
     from_coin= form_data.get("from_coin") #Get drop-down menu the user choosed
+
+    raw_amount_2 = form_data.get("amount_2", "").strip().replace(",",".")
+    from_coin_2 = form_data.get("from_coin_2")
 
     if from_coin not in coins:
         error= "Invalid input, please choose a valid coin"
@@ -22,18 +27,41 @@ def coin_input(form_data):
         elif amount < 0:
             error= "Invalid input, amount can not be under 0"
         else:
+            total_penningar = convert(amount, from_coin, "Penning")
+
+            if raw_amount_2:
+                amount_2 = float(raw_amount_2)
+
+                if from_coin_2 not in coins:
+                    error = "Invalid input, please choose a valid coin"
+                    return results, error, input_amount, input_denomination
+
+                if not math.isfinite(amount_2):
+                    error = "Invalid input, amount must be a number"
+                    return results, error, input_amount, input_denomination
+
+                if amount_2 < 0:
+                    error = "Invalid input, amount can not be under 0"
+                    return results, error, input_amount, input_denomination
+
+                second_penningar = convert(amount_2, from_coin_2, "Penning")
+                total_penningar += second_penningar
+
+            if not math.isfinite(total_penningar):
+                error = "Invalid input, amount is too large"
+                return results, error, input_amount, input_denomination
+            
             results=[]
             for target_coin in coins:
-                value= convert(amount, from_coin, target_coin)
-                value= int(value) if value.is_integer() else round(value,2)
-                results.append((target_coin,value))               
+                value= convert(total_penningar, "Penning", target_coin)
+                value = int(value) if value.is_integer() else value
+                results.append((target_coin,value))
 
 
             input_amount = int(amount) if amount.is_integer() else amount
             input_denomination= from_coin
 
     except ValueError:
-        error= "Invalid input, amount can not be under 0"
+        error = "Invalid input, amount must be a number"
 
     return results,error,input_amount,input_denomination
-
