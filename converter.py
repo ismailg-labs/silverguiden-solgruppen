@@ -80,3 +80,11 @@ def calculate_coin_total(coin_amounts):
     }
 
     return total_converter_result
+
+def calculate_silver_weight(coin_amounts):
+    total_penningar = calculate_coin_total(coin_amounts)["Penningar"]
+
+    silver_weight = (
+        total_penningar / coins["Daler"]
+        ) * SILVER_PER_DALER
+    return silver_weight

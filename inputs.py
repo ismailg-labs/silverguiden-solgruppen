@@ -26,7 +26,7 @@ def coin_input(form_data):
             for target_coin in coins:
                 value= convert(amount, from_coin, target_coin)
                 value= int(value) if value.is_integer() else round(value,2)
-                results.append((target_coin,value))
+                results.append((target_coin,value))               
 
 
             input_amount = int(amount) if amount.is_integer() else amount
