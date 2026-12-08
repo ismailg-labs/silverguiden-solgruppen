@@ -59,7 +59,7 @@ def coin_input(form_data):
                 results.append((target_coin,value))
 
 
-            silver_weight = calculate_silver_weight(total_penningar)
+            silver_weight = calculate_silver_weight({"Penning": total_penningar})
             input_amount = int(amount) if amount.is_integer() else amount
             input_denomination= from_coin
 
