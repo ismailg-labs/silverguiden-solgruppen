@@ -16,8 +16,10 @@ coins = {
     "Skilling": 16,
 }
 
-# Converts between different Swedish coins using penningar as the common unit.
+# Silver content in grams per Daler
+SILVER_PER_DALER = 24.83
 
+# Converts between different Swedish coins using penningar as the common unit.
 
 def convert(amount, from_coin, to_coin):
     # Check that both coins exist
