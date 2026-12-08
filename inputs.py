@@ -1,6 +1,6 @@
 import math
 
-from converter import coins, convert
+from converter import coins, convert, calculate_silver_weight
 
 
 def coin_input(form_data):
@@ -57,7 +57,8 @@ def coin_input(form_data):
                 value = int(value) if value.is_integer() else value
                 results.append((target_coin,value))
 
-
+            calculate_silver_weight= int(amount) if amount.is_integer() else amount
+            
             input_amount = int(amount) if amount.is_integer() else amount
             input_denomination= from_coin
 
