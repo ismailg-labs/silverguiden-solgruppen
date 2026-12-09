@@ -11,18 +11,19 @@ app = Flask(__name__, template_folder="Templates")
 # Handle the homepage and coin conversion
 @app.route("/", methods=["GET", "POST"])
 def index_page():
-    results = error = input_amount = input_denomination= None
+    results = error = input_amount = input_denomination= silver_weight= None
 
     if request.method == "POST":
-        results, error, input_amount,input_denomination,= coin_input(request.form)
+        results, error, input_amount,input_denomination, silver_weight= coin_input(request.form)
 
     return render_template(
         "index.html",
         coins=coins,
-        results = results,
+        results= results,
         error=error,
         input_amount= input_amount,
         input_denomination=input_denomination,
+        silver_weight=silver_weight,
     )
 
 
