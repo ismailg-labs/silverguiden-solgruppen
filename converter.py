@@ -1,3 +1,4 @@
+from datetime import date
 # Coin values for the Swedish coin system of 1525.
 
 coins = {
@@ -96,7 +97,7 @@ def calculate_silver_weight(coin_amounts):
 
 
 def calculate_collector_value(metal_value, coin_year):
-    current_year = 2026
+    current_year = date.today().year
 
     age = current_year - coin_year
     age_bonus = age * 10
