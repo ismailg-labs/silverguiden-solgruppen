@@ -13,7 +13,7 @@ app = Flask(__name__, template_folder="Templates")
 def index_page():
     results = error = input_amount = input_denomination = silver_weight = valuation = None
     if request.method == "POST":
-        results, error, input_amount,input_denomination, silver_weight= coin_input(request.form)
+        results, error, input_amount,input_denomination, silver_weight, valuation = coin_input(request.form)
 
     return render_template(
         "index.html",
