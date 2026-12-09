@@ -2,11 +2,11 @@ import math
 from datetime import date
 
 from converter import (
+    calculate_collector_value,  # Sprint 4: (metal_value, coin_year) -> kr
+    calculate_metal_value,  # Sprint 4: (silver_weight, silver_price_per_gram) -> kr
+    calculate_silver_weight,  # Sprint 3: ({"Mark": 2}) -> gram
     coins,
     convert,
-    calculate_silver_weight,     # Sprint 3: ({"Mark": 2}) -> gram
-    calculate_metal_value,       # Sprint 4: (silver_weight, silver_price_per_gram) -> kr
-    calculate_collector_value,   # Sprint 4: (metal_value, coin_year) -> kr
 )
 
 MIN_YEAR = 1500  # äldsta årtal vi godkänner
@@ -56,7 +56,8 @@ def value_coin(coin, amount, silver_price, year):
     silver_weight = calculate_silver_weight({coin: amount})
     metal_value = calculate_metal_value(silver_weight, silver_price)
     collector_value = calculate_collector_value(metal_value, year)
-    age_premium = collector_value - metal_value
+    age_premium = (collector_value - metal_value) * amount
+    collector_value = metal_value + age_premium
     return metal_value, age_premium, collector_value
 
 
@@ -153,6 +154,9 @@ def coin_input(form_data):
                     metal_value += metal_2
                     age_premium += premium_2
                     collector_value += collector_2
+                if not all(math.isfinite(value) for value in (metal_value, age_premium, collector_value)):
+                    error = "Invalid input, valuation is too large"
+                    return results, error, input_amount, input_denomination, silver_weight, valuation
 
                 valuation = {
                     "metal_value": round(metal_value, 2),
