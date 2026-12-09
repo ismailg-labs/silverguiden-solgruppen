@@ -1,3 +1,5 @@
+import math
+
 # Coin values for the Swedish coin system of 1525.
 
 coins = {
@@ -95,26 +97,61 @@ def calculate_silver_weight(coin_amounts):
     return silver_weight
 
 
-def calculate_collector_value(metal_value, coin_year):
-    current_year = 2026
-
-    age = current_year - coin_year
-    age_bonus = age * 10
-    collector_value = metal_value + age_bonus
-    return collector_value
-
-
 # Sprint 4
 # Calculate metal value
 # Metal value = Silver weight (g) * Silver price (kr/g)
 # Silver weight for 1 Riksdaler: 24.83 g
-# Silver price: 16.86 kr/g
 
 
-def calculate_metal_value(silver_weight, silver_price_per_gram):
+# Sprint 4: Calculate metal value
+def calculate_metal_value(silver_weight, silver_price):
+    try:
+        silver_weight = float(silver_weight)
+        silver_price = float(silver_price)
+    except (ValueError, TypeError):
+        raise ValueError("Silver weight and price must be valid numbers")
 
-    # Calculate the metal value using silver weight and silver price
-    metal_value = silver_weight * silver_price_per_gram
+    if not math.isfinite(silver_weight) or not math.isfinite(silver_price):
+        raise ValueError("Values must be finite numbers")
 
-    # Round the result to two decimal places (Swedish kronor)
-    return round(metal_value, 2)
+    if silver_weight < 0 or silver_price < 0:
+        raise ValueError("Values cannot be negative")
+
+    return round(silver_weight * silver_price, 2)
+
+
+# Sprint 4: Calculate age premium
+def calculate_age_premium(mint_year, current_year):
+    try:
+        mint_year = int(mint_year)
+        current_year = int(current_year)
+    except (ValueError, TypeError):
+        raise ValueError("Years must be valid integers")
+
+    if mint_year <= 0 or current_year <= 0:
+        raise ValueError("Years must be positive")
+
+    if mint_year > current_year:
+        raise ValueError("Mint year cannot be in the future")
+
+    return (current_year - mint_year) * 10
+
+
+# Sprint 4: Calculate collector value
+def calculate_collector_value(metal_value, age_premium):
+    try:
+        metal_value = float(metal_value)
+        age_premium = float(age_premium)
+    except (ValueError, TypeError):
+        raise ValueError("Values must be valid numbers")
+
+    if not math.isfinite(metal_value) or not math.isfinite(age_premium):
+        raise ValueError("Values must be finite numbers")
+
+    if metal_value < 0 or age_premium < 0:
+        raise ValueError("Values cannot be negative")
+
+    return round(metal_value + age_premium, 2)
+
+
+

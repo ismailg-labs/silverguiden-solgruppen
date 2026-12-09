@@ -1,4 +1,4 @@
-from flask import Flask, request, render_template
+from flask import Flask, render_template, request
 
 from converter import coins, convert
 from inputs import coin_input
@@ -15,7 +15,7 @@ def index_page():
 
     if request.method == "POST":
         results, error, input_amount,input_denomination, silver_weight= coin_input(request.form)
-
+        
     return render_template(
         "index.html",
         coins=coins,
