@@ -11,16 +11,17 @@ coins = {
     "Ferding": 48,
     "Mark": 192,
     "Daler": 768,
-
     # Coin value for the Swedish coin system - Year: 1790
     # 1 Skilling = 16 Penningar
-    "Skilling": 16
- }
+    "Skilling": 16,
+}
+
 
 # Silver content in grams per Daler
 SILVER_PER_DALER = 24.83
 
 # Converts between different Swedish coins using penningar as the common unit.
+
 
 def convert(amount, from_coin, to_coin):
     # Check that both coins exist
@@ -92,3 +93,28 @@ def calculate_silver_weight(coin_amounts):
     ) * SILVER_PER_DALER
 
     return silver_weight
+
+
+def calculate_collector_value(metal_value, coin_year):
+    current_year = 2026
+
+    age = current_year - coin_year
+    age_bonus = age * 10
+    collector_value = metal_value + age_bonus
+    return collector_value
+
+
+# Sprint 4
+# Calculate metal value
+# Metal value = Silver weight (g) * Silver price (kr/g)
+# Silver weight for 1 Riksdaler: 24.83 g
+# Silver price: 16.86 kr/g
+
+
+def calculate_metal_value(silver_weight, silver_price_per_gram):
+
+    # Calculate the metal value using silver weight and silver price
+    metal_value = silver_weight * silver_price_per_gram
+
+    # Round the result to two decimal places (Swedish kronor)
+    return round(metal_value, 2)
