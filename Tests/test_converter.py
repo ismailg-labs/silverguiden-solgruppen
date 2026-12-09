@@ -64,3 +64,91 @@ def test_mixed_coins():
     assert result["Mark"] == 6
     assert result["Öre"] == 48
     assert result["Skilling"] == 72
+
+
+import pytest
+from converter import calculate_silver_weight
+
+
+# Sprint 3: Silver weight tests
+
+# Test 11: One Daler should contain 24.83 grams of silver
+def test_silver_weight_one_daler():
+    result = calculate_silver_weight({"Daler": 1})
+    assert result == pytest.approx(24.83)
+
+
+# Test 12: One Mark should contain 6.2075 grams
+def test_silver_weight_one_mark():
+    result = calculate_silver_weight({"Mark": 1})
+    assert result == pytest.approx(24.83 * 192 / 768)
+
+
+# Test 13: One Öre should contain approximately 0.776 grams
+def test_silver_weight_one_ore():
+    result = calculate_silver_weight({"Öre": 1})
+    assert result == pytest.approx(24.83 * 24 / 768)
+
+
+# Test 14: One Skilling should contain approximately 0.517 grams
+def test_silver_weight_one_skilling():
+    result = calculate_silver_weight({"Skilling": 1})
+    assert result == pytest.approx(24.83 * 16 / 768)
+
+
+# Test 15: One Penning should contain approximately 0.032 grams
+def test_silver_weight_one_penning():
+    result = calculate_silver_weight({"Penning": 1})
+    assert result == pytest.approx(24.83 / 768)
+
+
+# Test 16: Calculate silver weight for mixed coins
+def test_silver_weight_mixed_coins():
+    result = calculate_silver_weight({
+        "Daler": 1,
+        "Mark": 2,
+        "Skilling": 4,
+        "Penning": 10
+    })
+
+    expected = 24.83 * (
+        768 + 2 * 192 + 4 * 16 + 10
+    ) / 768
+
+    assert result == pytest.approx(expected)
+
+
+# Test 17: Zero coins should result in zero grams
+def test_silver_weight_zero_coins():
+    result = calculate_silver_weight({"Daler": 0})
+    assert result == 0
+
+
+# Test 18: Empty dictionary should result in zero grams
+def test_silver_weight_empty_input():
+    result = calculate_silver_weight({})
+    assert result == 0
+
+
+# Test 19: Negative coin amounts should raise ValueError
+def test_silver_weight_negative_amount():
+    with pytest.raises(ValueError):
+        calculate_silver_weight({"Daler": -1})
+
+
+# Test 20: Invalid text should raise ValueError
+def test_silver_weight_invalid_amount():
+    with pytest.raises(ValueError):
+        calculate_silver_weight({"Daler": "abc"})
+
+
+# Test 21: Unknown coin should raise ValueError
+def test_silver_weight_invalid_coin():
+    with pytest.raises(ValueError):
+        calculate_silver_weight({"Unknown": 1})
+
+
+# Test 22: None should raise ValueError
+def test_silver_weight_none_amount():
+    with pytest.raises(ValueError):
+        calculate_silver_weight({"Daler": None})

@@ -39,4 +39,8 @@
             <li>{{ coin }}: {{ amount }}</li>
         {% endfor %}
     </ul>
+
+    {% if silver_weight is not none %}
+        <p>Silvervikt: {{ "%.3f"|format(silver_weight) }} g</p>
+    {% endif %}
 {% endif %}
