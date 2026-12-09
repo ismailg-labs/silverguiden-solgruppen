@@ -56,9 +56,9 @@
 
     {% if valuation %}
         <ul>
-            <li>{{ "%.2f"|format(valuation["metal_value"]) }} SEK</li>
-            <li>{{ "%.2f"|format(valuation["age_premium"]) }} SEK</li>
-            <li>{{ "%.2f"|format(valuation["collector_value"]) }} SEK</li>
+    <li>Metal value: {{ "%.2f"|format(valuation["metal_value"]) }} SEK</li>
+    <li>Age premium: {{ "%.2f"|format(valuation["age_premium"]) }} SEK</li>
+    <li>Collector value: {{ "%.2f"|format(valuation["collector_value"]) }} SEK</li>
         </ul>
     {% endif %}
 {% endif %}

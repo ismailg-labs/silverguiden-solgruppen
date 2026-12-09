@@ -2,7 +2,8 @@ import math
 from datetime import date
 
 from converter import (
-    calculate_collector_value,  # Sprint 4: (metal_value, coin_year) -> kr
+    calculate_age_premium,
+    calculate_collector_value,  # Sprint 4: (metal_value, age_premium) -> kr
     calculate_metal_value,  # Sprint 4: (silver_weight, silver_price_per_gram) -> kr
     calculate_silver_weight,  # Sprint 3: ({"Mark": 2}) -> gram
     coins,
@@ -55,9 +56,8 @@ def value_coin(coin, amount, silver_price, year):
     """Värderar ETT mynt. Returnerar (metallvärde, ålderspåslag, samlarvärde) i kronor."""
     silver_weight = calculate_silver_weight({coin: amount})
     metal_value = calculate_metal_value(silver_weight, silver_price)
-    collector_value = calculate_collector_value(metal_value, year)
-    age_premium = (collector_value - metal_value) * amount
-    collector_value = metal_value + age_premium
+    age_premium = calculate_age_premium(year, date.today().year) * amount
+    collector_value = calculate_collector_value(metal_value, age_premium)
     return metal_value, age_premium, collector_value
 
 
@@ -151,9 +151,9 @@ def coin_input(form_data):
 
                 if amount_2 is not None:
                     metal_2, premium_2, collector_2 = value_coin(from_coin_2, amount_2, silver_price, year_2)
-                    metal_value += metal_2
+                    metal_value = calculate_metal_value(silver_weight, silver_price)
                     age_premium += premium_2
-                    collector_value += collector_2
+                    collector_value = calculate_collector_value(metal_value, age_premium)
                 if not all(math.isfinite(value) for value in (metal_value, age_premium, collector_value)):
                     error = "Invalid input, valuation is too large"
                     return results, error, input_amount, input_denomination, silver_weight, valuation
