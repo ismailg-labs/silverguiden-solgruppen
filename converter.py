@@ -89,3 +89,11 @@ def calculate_silver_weight(coin_amounts):
         total_penningar / coins["Daler"]
         ) * SILVER_PER_DALER
     return silver_weight
+
+def calculate_collector_value(metal_value, coin_year): 
+    current_year = 2026
+
+    age = current_year - coin_year
+    age_bonus = age * 10
+    collector_value = metal_value + age_bonus
+    return collector_value
