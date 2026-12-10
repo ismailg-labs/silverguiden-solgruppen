@@ -23,6 +23,9 @@ def hamta_silverpris():
 
         result = response.json()
 
+        if not isinstance(result, dict):
+            raise ValueError("Invalid response format.")
+
         # Kontrollera att hämtningen lyckades
         if result.get("success") is not True:
             raise ValueError("Hämtningen misslyckades.")

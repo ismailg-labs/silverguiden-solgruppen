@@ -10,8 +10,6 @@ from converter import (
     convert,
 )
 
-from silver_price import hamta_silverpris
-
 MIN_YEAR = 1500  # äldsta årtal vi godkänner
 
 
@@ -60,7 +58,7 @@ def value_coin(coin, amount, silver_price, year):
 
 # ---------- Huvudfunktionen ----------
 
-def coin_input(form_data):
+def coin_input(form_data, silver_price=None):
     results= None   #List with results
     error= None
     input_amount=None   #Amount of coins the user applies
@@ -117,7 +115,6 @@ def coin_input(form_data):
 
             #NYTT Sprint 5: only value the coins if the user has entered a year.
             #A plain conversion works as before, even without internet.
-            silver_price = None
             wants_valuation = bool(raw_year.strip() or raw_year_2.strip())
 
             if wants_valuation:
@@ -130,10 +127,6 @@ def coin_input(form_data):
                     if error:
                         return results, error, input_amount, input_denomination, silver_weight, valuation
 
-                #NYTT Sprint 5: fetch the silver price automatically and validate it
-                silver_price, error = read_silver_price(hamta_silverpris())
-                if error:
-                    return results, error, input_amount, input_denomination, silver_weight, valuation
 
             results=[]
             for target_coin in coins:
@@ -147,7 +140,11 @@ def coin_input(form_data):
                 silver_weight += calculate_silver_weight({from_coin_2: amount_2})
 
             #NYTT Sprint 4: valuation – each coin with its own year, then summed
-            if silver_price is not None:
+            if wants_valuation:
+                silver_price, error = read_silver_price(silver_price)
+                if error:
+                    return results, error, input_amount, input_denomination, silver_weight, valuation
+
                 metal_value, age_premium, collector_value = value_coin(from_coin, amount, silver_price, year)
 
                 if amount_2 is not None:
