@@ -1,4 +1,13 @@
-from converter import calculate_coin_total, convert
+import pytest
+
+from converter import (
+    calculate_age_premium,
+    calculate_coin_total,
+    calculate_collector_value,
+    calculate_metal_value,
+    calculate_silver_weight,
+    convert,
+)
 
 # Sprint 1 tests:
 
@@ -64,10 +73,6 @@ def test_mixed_coins():
     assert result["Mark"] == 6
     assert result["Öre"] == 48
     assert result["Skilling"] == 72
-
-
-import pytest
-from converter import calculate_silver_weight
 
 
 # Sprint 3: Silver weight tests
@@ -152,3 +157,63 @@ def test_silver_weight_invalid_coin():
 def test_silver_weight_none_amount():
     with pytest.raises(ValueError):
         calculate_silver_weight({"Daler": None})
+
+# Sprint 4: Tests for metal value, age premium and collector value
+
+# Test 23: Calculate metal value for one Daler
+def test_metal_value_one_daler():
+    silver_weight = calculate_silver_weight({"Daler": 1})
+    result = calculate_metal_value(silver_weight, 16.86)
+
+    assert result == pytest.approx(418.63)
+
+
+# Test 24: Calculate metal value for mixed coins
+def test_metal_value_mixed_coins():
+    silver_weight = calculate_silver_weight({
+        "Daler": 1,
+        "Mark": 2,
+        "Skilling": 4
+    })
+
+    result = calculate_metal_value(silver_weight, 16.86)
+
+    assert result == pytest.approx(silver_weight * 16.86, 2)
+
+
+# Test 25: Calculate age premium for a coin from 1790
+def test_age_premium_1790():
+    result = calculate_age_premium(1790, 2026)
+
+    assert result == 2360
+
+
+# Test 26: Calculate collector value
+def test_collector_value():
+    result = calculate_collector_value(418.63, 2360)
+
+    assert result == pytest.approx(2778.63)
+
+
+# Test 27: Invalid silver price should raise ValueError
+def test_metal_value_invalid_price():
+    with pytest.raises(ValueError):
+        calculate_metal_value(24.83, "abc")
+
+
+# Test 28: Negative silver price should raise ValueError
+def test_metal_value_negative_price():
+    with pytest.raises(ValueError):
+        calculate_metal_value(24.83, -1)
+
+
+# Test 29: Future mint year should raise ValueError
+def test_age_premium_future_year():
+    with pytest.raises(ValueError):
+        calculate_age_premium(2030, 2026)
+
+
+# Test 30: Invalid mint year should raise ValueError
+def test_age_premium_invalid_year():
+    with pytest.raises(ValueError):
+        calculate_age_premium("abc", 2026)
