@@ -1,5 +1,10 @@
 <h1>Silverguide</h1>
+{% if silver_price is not none %}
+    <p>Silver market value: {{ silver_price }}</p>
 
+    {% if last_updated is not none %}
+    <p>Updated: {{last_updated.strftime("%Y-%m-%d %H:%M:%S")}}</p>
+{% endif %}
 <form method="post">
     <label for="amount">Number of coins</label>
     <input id="amount" name="amount" type="number" min="0" required>
@@ -53,6 +58,9 @@
     {% endif %}
 
     {% if valuation %}
+    {% if valuation["price_updated"] is defined and valuation["price_updated"] %}
+    <li>Last updated: {{ valuation["price_updated"].strftime("%Y-%m-%d %H:%M") }} UTC</li>
+    {% endif %}
         <ul>
     <li>Metal value: {{ "%.2f"|format(valuation["metal_value"]) }} SEK</li>
     <li>Age premium: {{ "%.2f"|format(valuation["age_premium"]) }} SEK</li>
