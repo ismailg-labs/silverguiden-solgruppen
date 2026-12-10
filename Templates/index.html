@@ -1,6 +1,5 @@
 <h1>Silverguide</h1>
 
-
 <form method="post">
     <label for="amount">Number of coins</label>
     <input id="amount" name="amount" type="number" min="0" required>
@@ -32,8 +31,7 @@
     <label for="year_2">year</label>
     <input id="year_2" name="year_2" type="number" min="1500" step="1">
 
-    <label for="silver_price">Silverpris SEK/g</label>
-    <input id="silver_price" name="silver_price" type="number" min="0" step="any">
+    
 
     <button type="submit">Convert</button>
 </form>
@@ -59,6 +57,7 @@
     <li>Metal value: {{ "%.2f"|format(valuation["metal_value"]) }} SEK</li>
     <li>Age premium: {{ "%.2f"|format(valuation["age_premium"]) }} SEK</li>
     <li>Collector value: {{ "%.2f"|format(valuation["collector_value"]) }} SEK</li>
+    <li>Silver spot price: {{ "%.2f"|format(valuation["silver_price"]) }} SEK/g</li>
         </ul>
     {% endif %}
 {% endif %}
