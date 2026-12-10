@@ -10,28 +10,25 @@ from converter import (
     convert,
 )
 
+from silver_price import hamta_silverpris
+
 MIN_YEAR = 1500  # äldsta årtal vi godkänner
 
 
-
-# ---------- hjälpfunktioner för validering ----------
-def read_silver_price(raw_price):
-    """Returnerar (silverpris, fel). Tomt fält = ingen värdering (None, None)."""
-    raw_price = (raw_price or "").strip().replace(",", ".")
-
-    if raw_price == "":
-        return None, None
+def read_silver_price(price):
+    """NYTT Sprint 5: kollar priset från hamta_silverpris(). Returnerar (silverpris, fel)."""
+    if price is None:
+        return None, "Could not fetch the silver price, please try again later"
 
     try:
-        price = float(raw_price)
-    except ValueError:
-        return None, "Invalid input, silver price must be a number"
-    
+        price = float(price)
+    except (ValueError, TypeError):
+        return None, "Invalid silver price received"
+
     if not math.isfinite(price) or price <= 0:
-        return None, "Invalid input, silver price must be greater than 0"
+        return None, "Invalid silver price received"
 
     return price, None
-
 
 def read_year(raw_year, coin_name):
     """Returnerar (årtal, fel)."""
@@ -78,7 +75,6 @@ def coin_input(form_data):
     from_coin_2 = form_data.get("from_coin_2")
 
     #NYTT Sprint 4: silver price and the coins' years
-    raw_silver_price = form_data.get("silver_price", "")
     raw_year = form_data.get("year", "")
     raw_year_2 = form_data.get("year_2", "")
 
@@ -119,12 +115,12 @@ def coin_input(form_data):
                 error = "Invalid input, amount is too large"
                 return results, error, input_amount, input_denomination, silver_weight, valuation
 
-            #NYTT Sprint 4: validate silver price and years BEFORE anything is shown
-            silver_price, error = read_silver_price(raw_silver_price)
-            if error:
-                return results, error, input_amount, input_denomination, silver_weight, valuation
+            #NYTT Sprint 5: only value the coins if the user has entered a year.
+            #A plain conversion works as before, even without internet.
+            silver_price = None
+            wants_valuation = bool(raw_year.strip() or raw_year_2.strip())
 
-            if silver_price is not None:
+            if wants_valuation:
                 year, error = read_year(raw_year, from_coin)
                 if error:
                     return results, error, input_amount, input_denomination, silver_weight, valuation
@@ -133,6 +129,11 @@ def coin_input(form_data):
                     year_2, error = read_year(raw_year_2, from_coin_2)
                     if error:
                         return results, error, input_amount, input_denomination, silver_weight, valuation
+
+                #NYTT Sprint 5: fetch the silver price automatically and validate it
+                silver_price, error = read_silver_price(hamta_silverpris())
+                if error:
+                    return results, error, input_amount, input_denomination, silver_weight, valuation
 
             results=[]
             for target_coin in coins:
@@ -159,6 +160,7 @@ def coin_input(form_data):
                     return results, error, input_amount, input_denomination, silver_weight, valuation
 
                 valuation = {
+                    "silver_price": round(silver_price, 2),  #Sprint 5
                     "metal_value": round(metal_value, 2),
                     "age_premium": round(age_premium, 2),
                     "collector_value": round(collector_value, 2),
