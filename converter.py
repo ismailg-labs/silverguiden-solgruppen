@@ -1,5 +1,4 @@
 import math
-from datetime import date
 
 # Coin values for the Swedish coin system of 1525.
 
@@ -91,9 +90,7 @@ def calculate_coin_total(coin_amounts):
 def calculate_silver_weight(coin_amounts):
     total_penningar = calculate_coin_total(coin_amounts)["Penningar"]
 
-    silver_weight = (
-        total_penningar / coins["Daler"]
-    ) * SILVER_PER_DALER
+    silver_weight = (total_penningar / coins["Daler"]) * SILVER_PER_DALER
 
     return silver_weight
 
@@ -153,6 +150,3 @@ def calculate_collector_value(metal_value, age_premium):
         raise ValueError("Values cannot be negative")
 
     return round(metal_value + age_premium, 2)
-
-
-

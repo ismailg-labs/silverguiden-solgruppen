@@ -56,6 +56,7 @@ def test_24_skilling():
     assert total_converter_result["Öre"] == 16
     assert total_converter_result["Skilling"] == 24
 
+
 # Test 8: Convert 48 skilling to daler
 def test_skilling_to_daler():
     assert convert(48, "Skilling", "Daler") == 1.0
@@ -64,6 +65,7 @@ def test_skilling_to_daler():
 # Test 9: Convert 1 daler to skilling
 def test_daler_to_skilling():
     assert convert(1, "Daler", "Skilling") == 48.0
+
 
 # Test 10: Calculate mixed coins from 1525 and 1790
 def test_mixed_coins():
@@ -76,6 +78,7 @@ def test_mixed_coins():
 
 
 # Sprint 3: Silver weight tests
+
 
 # Test 11: One Daler should contain 24.83 grams of silver
 def test_silver_weight_one_daler():
@@ -109,16 +112,11 @@ def test_silver_weight_one_penning():
 
 # Test 16: Calculate silver weight for mixed coins
 def test_silver_weight_mixed_coins():
-    result = calculate_silver_weight({
-        "Daler": 1,
-        "Mark": 2,
-        "Skilling": 4,
-        "Penning": 10
-    })
+    result = calculate_silver_weight(
+        {"Daler": 1, "Mark": 2, "Skilling": 4, "Penning": 10}
+    )
 
-    expected = 24.83 * (
-        768 + 2 * 192 + 4 * 16 + 10
-    ) / 768
+    expected = 24.83 * (768 + 2 * 192 + 4 * 16 + 10) / 768
 
     assert result == pytest.approx(expected)
 
@@ -158,7 +156,9 @@ def test_silver_weight_none_amount():
     with pytest.raises(ValueError):
         calculate_silver_weight({"Daler": None})
 
+
 # Sprint 4: Tests for metal value, age premium and collector value
+
 
 # Test 23: Calculate metal value for one Daler
 def test_metal_value_one_daler():
@@ -170,11 +170,7 @@ def test_metal_value_one_daler():
 
 # Test 24: Calculate metal value for mixed coins
 def test_metal_value_mixed_coins():
-    silver_weight = calculate_silver_weight({
-        "Daler": 1,
-        "Mark": 2,
-        "Skilling": 4
-    })
+    silver_weight = calculate_silver_weight({"Daler": 1, "Mark": 2, "Skilling": 4})
 
     result = calculate_metal_value(silver_weight, 16.86)
 
