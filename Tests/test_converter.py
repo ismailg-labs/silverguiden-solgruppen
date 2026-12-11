@@ -174,7 +174,7 @@ def test_metal_value_mixed_coins():
 
     result = calculate_metal_value(silver_weight, 16.86)
 
-    assert result == pytest.approx(silver_weight * 16.86, 2)
+    assert result == round(silver_weight * 16.86, 2)
 
 
 # Test 25: Calculate age premium for a coin from 1790

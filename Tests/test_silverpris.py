@@ -1,16 +1,23 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
 import pytest
 import requests
 
 import silver_price
+import price_cache
 
 
 @pytest.fixture(autouse=True)
 def reset_cache():
-    silver_price.rensa_silverpris_cache()
+    price_cache.saved_price = None
+    price_cache.last_updated = None
+    price_cache.get_silver_price.cache_clear()
+
     yield
-    silver_price.rensa_silverpris_cache()
+
+    price_cache.saved_price = None
+    price_cache.last_updated = None
+    price_cache.get_silver_price.cache_clear()
 
 
 def skapa_api_svar(price):
@@ -36,8 +43,8 @@ def test_silver_price_cache():
     response.json.return_value = skapa_api_svar(16.86)
 
     with patch("silver_price.requests.post", return_value=response) as mock_post:
-        silver_price.hamta_silverpris()
-        silver_price.hamta_silverpris()
+        price_cache.get_cached_silver_price()
+        price_cache.get_cached_silver_price()
 
     assert mock_post.call_count == 1
 
@@ -49,11 +56,10 @@ def test_tidsstampel():
     response.json.return_value = skapa_api_svar(16.86)
 
     with patch("silver_price.requests.post", return_value=response):
-        silver_price.hamta_silverpris()
-
-    timestamp = silver_price.hamta_senast_hamtad()
+        _, timestamp = price_cache.get_cached_silver_price()
 
     assert isinstance(timestamp, datetime)
+    assert timestamp.tzinfo == UTC
 
 
 def test_anslutningsfel():
