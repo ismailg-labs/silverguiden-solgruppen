@@ -1,5 +1,5 @@
 import math
-from datetime import date
+from datetime import datetime
 
 from converter import (
     calculate_age_premium,
@@ -32,7 +32,7 @@ def read_silver_price(price):
 def read_year(raw_year, coin_name):
     """Returnerar (årtal, fel)."""
     raw_year = (raw_year or "").strip()
-    this_year = date.today().year
+    this_year = datetime.now().astimezone().year
 
     if raw_year == "":
         return None, f"Invalid input, please enter the year of {coin_name}"
@@ -55,7 +55,7 @@ def value_coin(coin, amount, silver_price, year):
     """Värderar ETT mynt. Returnerar (metallvärde, ålderspåslag, samlarvärde) i kronor."""
     silver_weight = calculate_silver_weight({coin: amount})
     metal_value = calculate_metal_value(silver_weight, silver_price)
-    age_premium = calculate_age_premium(year, date.today().year) * amount
+    age_premium = calculate_age_premium(year, datetime.now().astimezone().year) * amount
     collector_value = calculate_collector_value(metal_value, age_premium)
     return metal_value, age_premium, collector_value
 
