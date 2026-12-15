@@ -1,9 +1,9 @@
-import math
+from datetime import UTC, datetime
 
+import pytest
 import requests
 
 URL = "https://www.libertysilver.se/diagram/data"
-
 
 def hamta_silverpris():
     data = {"fromIndex": "XAG", "toIndex": "SEK", "period": "DAY_1", "weightUnit": "g"}
