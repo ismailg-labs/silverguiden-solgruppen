@@ -1,5 +1,6 @@
 import pytest
 
+
 from converter import (
     calculate_age_premium,
     calculate_coin_total,
