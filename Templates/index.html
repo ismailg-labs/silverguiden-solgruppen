@@ -1,7 +1,7 @@
 <h1>Silverguide</h1>
 {% if silver_price is not none %}
     <p>Silver market value: {{ silver_price }} SEK/g</p>
-
+<!-- Variabler som skickas in och visas på sidan -->
     {% if last_updated is not none %}
     <p>Updated: {{last_updated.strftime("%Y-%m-%d %H:%M:%S")}} UTC</p>
     {% endif %}
@@ -14,19 +14,19 @@
 {% endif %}
 <form method="post">
     <label for="amount">Number of coins</label>
-    <input id="amount" name="amount" type="number" min="0" required>
+    <input id="amount" name="amount" type="number" min="0" required> <!-- Input av mynt -->
 
     <label for="from_coin">Coin</label>
     <select id="from_coin" name="from_coin">
         {% for coin in coins %}
-            <option value="{{ coin }}">{{coin}}</option>
+            <option value="{{ coin }}">{{coin}}</option> <!-- En loop som går genom mynt -->
         {% endfor %}
 
     
 
     </select>
     <label for="year">year</label>
-    <input id="year" name="year" type="number" min="1500" step="1">
+    <input id="year" name="year" type="number" min="1500" step="1"> 
 
 
 
@@ -52,7 +52,7 @@
     <p>{{ error }}</p>
 {% endif %}
 
-{% if results %}
+{% if results %} <!-- Om inget resultat finns så ska det inte krascha -->
     <h2>results</h2>
     <ul>
         {% for coin, amount in results %}
@@ -67,7 +67,7 @@
     {% if valuation %}
     
         <ul>
-    <li>Metal value: {{ "%.2f"|format(valuation["metal_value"]) }} SEK</li>
+    <li>Metal value: {{ "%.2f"|format(valuation["metal_value"]) }} SEK</li> 
     <li>Age premium: {{ "%.2f"|format(valuation["age_premium"]) }} SEK</li>
     <li>Collector value: {{ "%.2f"|format(valuation["collector_value"]) }} SEK</li>
         </ul>
